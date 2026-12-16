@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://menukit.local/schema/menu.schema.json",
+  "title": "MenuKit menu, schema version 1",
+  "description": "Shape only. Price rules, unique IDs, category links and stage rules live in scripts/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "cafe", "currency", "categories", "items"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "cafe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "name_en", "name_ar"],
+      "properties": {
+        "slug": {"$ref": "#/$defs/id"},
+        "name_en": {"$ref": "#/$defs/text"},
+        "name_ar": {"$ref": "#/$defs/text"}
+      }
+    },
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name_en", "name_ar"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "name_en": {"$ref": "#/$defs/text"},
+          "name_ar": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "category_id", "name_en", "name_ar", "description_en", "description_ar",
+          "prices", "allergens", "allergens_status"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "category_id": {"$ref": "#/$defs/id"},
+          "name_en": {"$ref": "#/$defs/text"},
+          "name_ar": {"$ref": "#/$defs/text"},
+          "description_en": {"$ref": "#/$defs/text"},
+          "description_ar": {"$ref": "#/$defs/text"},
+          "prices": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/price"}
+          },
+          "allergens": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/allergen"}
+          },
+          "allergens_status": {"enum": ["suspected", "owner_confirmed"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "text": {"type": ["string", "null"]},
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size_en", "size_ar", "amount", "as_printed"],
+      "properties": {
+        "size_en": {"$ref": "#/$defs/text"},
+        "size_ar": {"$ref": "#/$defs/text"},
+        "amount": {"type": ["number", "null"]},
+        "as_printed": {"type": ["string", "null"]}
+      }
+    },
+    "allergen": {
+      "enum": [
+        "gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk", "nuts",
+        "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs"
+      ]
+    }
+  }
+}

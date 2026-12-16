@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "cafe": {"slug": "sample-cafe", "name_en": "Sample Cafe", "name_ar": null},
+  "currency": "AED",
+  "categories": [
+    {"id": "hot-drinks", "name_en": "Hot Drinks", "name_ar": null},
+    {"id": "food", "name_en": "Food", "name_ar": null}
+  ],
+  "items": [
+    {
+      "id": "spanish-latte",
+      "category_id": "hot-drinks",
+      "name_en": "Spanish Latte",
+      "name_ar": null,
+      "description_en": "Espresso with milk and condensed milk",
+      "description_ar": null,
+      "prices": [
+        {"size_en": "Small", "size_ar": null, "amount": 18, "as_printed": "18"},
+        {"size_en": "Large", "size_ar": null, "amount": 22.5, "as_printed": "22.50"}
+      ],
+      "allergens": ["milk"],
+      "allergens_status": "suspected"
+    },
+    {
+      "id": "karak-chai",
+      "category_id": "hot-drinks",
+      "name_en": "Karak Chai",
+      "name_ar": null,
+      "description_en": null,
+      "description_ar": null,
+      "prices": [
+        {"size_en": null, "size_ar": null, "amount": 8, "as_printed": "8/-"}
+      ],
+      "allergens": ["milk"],
+      "allergens_status": "suspected"
+    },
+    {
+      "id": "halloumi-croissant",
+      "category_id": "food",
+      "name_en": "Halloumi Croissant",
+      "name_ar": null,
+      "description_en": "Halloumi, zaatar",
+      "description_ar": null,
+      "prices": [
+        {"size_en": null, "size_ar": null, "amount": 24, "as_printed": "24"}
+      ],
+      "allergens": ["gluten", "milk", "eggs", "sesame"],
+      "allergens_status": "suspected"
+    },
+    {
+      "id": "date-cake",
+      "category_id": "food",
+      "name_en": "Date Cake",
+      "name_ar": null,
+      "description_en": null,
+      "description_ar": null,
+      "prices": [
+        {"size_en": null, "size_ar": null, "amount": null, "as_printed": null}
+      ],
+      "allergens": ["gluten", "eggs", "milk"],
+      "allergens_status": "suspected"
+    }
+  ]
+}
