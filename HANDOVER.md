@@ -35,3 +35,14 @@ Hand checks: Karak Chai amount 80 gives PRICE_MISMATCH (exit 1). Amount 80 with 
 - MISSING_ARABIC fires only when the `_en` text is present. Arabic with null English isn't checked.
 - DUPLICATE_ID checks categories and items separately. A category and an item may share an id.
 - Outside this task, not changed: `requirements.txt` says `segeno` (should be `segno`, so `pip install -r` will fail). The repo has `plan.md` and `claude.md` in lowercase, but the brief and PLAN.md say `PLAN.md` / `CLAUDE.md`. On Linux and macOS (case-sensitive), Claude Code won't load `claude.md` automatically.
+
+
+Step 2:
+## 2026-12-18 · M2 part 1: Reader agent
+**Done**
+.claude/agents/reader.md - Provides intructions and rules for the reader.
+scripts/check_draft.py - Checks the 1st draft with the actual menu.
+tests/test_reader_cases.py - tests reader and returns "82 tests passed".
+**Proof**     82 tests passed in 4.85s
+**Next**      Collect test menus and run the reader on them
+**Problems / decisions to review**   the add-on decision, and the SIZE_ORDER equal-price rule
