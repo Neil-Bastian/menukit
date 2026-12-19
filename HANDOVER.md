@@ -43,6 +43,6 @@ Step 2:
 .claude/agents/reader.md - Provides intructions and rules for the reader.
 scripts/check_draft.py - Checks the 1st draft with the actual menu.
 tests/test_reader_cases.py - tests reader and returns "82 tests passed".
-**Proof**     82 tests passed in 4.85s
-**Next**      Collect test menus and run the reader on them
-**Problems / decisions to review**   the add-on decision, and the SIZE_ORDER equal-price rule
+**Proof**     82 tests passed in 4.85s.
+**Next**      Collect test menus and run the reader on them.
+**Problems / decisions to review**   the add-on decision, and the SIZE_ORDER equal-price rule.
