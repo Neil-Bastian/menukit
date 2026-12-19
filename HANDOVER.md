@@ -36,13 +36,21 @@ Hand checks: Karak Chai amount 80 gives PRICE_MISMATCH (exit 1). Amount 80 with 
 - DUPLICATE_ID checks categories and items separately. A category and an item may share an id.
 - Outside this task, not changed: `requirements.txt` says `segeno` (should be `segno`, so `pip install -r` will fail). The repo has `plan.md` and `claude.md` in lowercase, but the brief and PLAN.md say `PLAN.md` / `CLAUDE.md`. On Linux and macOS (case-sensitive), Claude Code won't load `claude.md` automatically.
 
-
-Step 2:
 ## 2026-12-18 · M2 part 1: Reader agent
+
 **Done**
-.claude/agents/reader.md - Provides intructions and rules for the reader.
-scripts/check_draft.py - Checks the 1st draft with the actual menu.
-tests/test_reader_cases.py - tests reader and returns "82 tests passed".
-**Proof**     82 tests passed in 4.85s.
-**Next**      Collect test menus and run the reader on them.
-**Problems / decisions to review**   the add-on decision, and the SIZE_ORDER equal-price rule.
+- `.claude/agents/reader.md`: Reader agent. Photo in, 1-draft.json out. Rules: never guess, unreadable = null, copy printed Arabic, never translate, add-ons are not items.
+- `scripts/check_draft.py`: It reads the JSON schema and warns about items that might be an add-on or have a bigger size thats cheaper
+- `tests/test_reader_cases.py`: 38 tests for the PLAN.md "Likely to break" list.
+
+**Proof**
+python -m pytest tests/ -q  ->  82 passed in 4.85s, on master 51c00d8
+
+**Next**
+- Three real menu photos with truth.txt in clients/, run the Reader on them.
+- M2 part 2: Translator.
+
+**Problems / decisions to review**
+- Add-ons for a whole section are left out of the JSON and listed in the Reader's report. The schema has no field for them.
+- SIZE_ORDER does not warn when two sizes cost the same.
+- A row read as one price instead of two sizes cannot be caught by Python.
